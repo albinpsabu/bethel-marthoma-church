@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Bethel MTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- FULL WIDTH LAYOUT STYLES --- */
+        
+        html, body {
+            height: auto;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header */
+        header {
+            background: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { color: var(--primary) !important; border-bottom-color: var(--primary) !important; }
+        .nav-links a { color: #333 !important; }
+        .nav-links a:hover { color: var(--primary) !important; }
+        .menu-toggle { color: #333 !important; }
+
+        /* Main Content Area */
+        .main-content {
+            position: relative;
+            top: 0;
+            padding-top: 100px; /* Space for header */
+            padding-bottom: 0;  /* Footer handles bottom spacing */
+            width: 100%;
+            display: block; /* Default block display */
+        }
+
+        /* THE FULL SCREEN BOX */
+        .glass-box {
+            width: 100% !important;      /* Force Full Width */
+            max-width: 100% !important;  /* Remove any size limits */
+            margin: 0 !important;        /* Remove side margins */
+            border-radius: 0 !important; /* Remove rounded corners for full screen look */
+            border: none;
+            box-shadow: none;
+            background: transparent;     /* Let the body gradient show, or set to white */
+            
+            /* Add padding so text isn't stuck to the edge of the monitor */
+            padding: 40px 8%; 
+            min-height: 100vh;
+        }
+
+        /* Vicar Card - Centered */
+        .vicar-card {
+            display: flex; gap: 30px; background: white; padding: 30px; 
+            border-radius: 12px; border-left: 5px solid var(--primary);
+            align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            max-width: 900px; /* Keep this card neat */
+        }
+        .vicar-img {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--gold); padding: 3px; background: white;
+        }
+        .quote { font-family: 'Lora', serif; font-style: italic; color: #555; font-size: 1rem; }
+        
+        /* History Grid - Full Width Responsive */
+        .history-grid {
+            display: grid; 
+            /* Auto-fill will pack as many cards as fit on the screen */
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+            gap: 20px; 
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.6); /* Subtle background for the grid area */
+            border-radius: 10px;
+        }
+
+        .vicar-history-card {
+            text-align: center; background: white; padding: 15px; 
+            border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            border: 1px solid #eee; transition: transform 0.2s;
+        }
+        .vicar-history-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        
+        .history-img {
+            width: 90px; height: 90px; border-radius: 50%; object-fit: cover; 
+            border: 3px solid var(--gold); margin-bottom: 10px; background: #eee;
+        }
+
+        /* Footer */
+        footer {
+            position: relative; background: #333; color: white !important;
+            margin-top: auto; width: 100%;
+        }
+        
+        @media (max-width: 600px) { 
+            .vicar-card { flex-direction: column; text-align: center; } 
+            .glass-box { padding: 20px 5%; } /* Smaller padding on phone */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bethel Marthoma Church Plappally</div>
+        <i class="fas fa-bars menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')"></i>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" style="color: var(--primary); font-weight: bold;">About</a>
+            <a href="ministries.html">Ministries</a>
+            <a href="events.html">Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="glass-box">
+            
+            <h2><i class="fas fa-church"></i> About Our Parish</h2>
+            <p style="margin-bottom: 40px; font-size: 1.2rem; max-width: 1000px; line-height: 1.8;">
+                Rooted in the traditions of the Malankara Mar Thoma Syrian Church, we are a community dedicated to faith, love, and service. 
+                Our mission is to be a repository of divine resources for the people of God.
+            </p>
+
+            <div class="vicar-card">
+                <img src="achen.JPG" alt="Current Vicar" class="vicar-img">
+                <div>
+                    <h3 style="margin: 0; color: var(--primary); font-family: 'Lora', serif;">Rev. Mathews Abraham</h3>
+                    <span style="color: #777; font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 10px;">Vicar & President</span>
+                    <p class="quote">"Let us walk in the light of Christ, supporting one another in faith."</p>
+                </div>
+            </div>
+
+            <h3 style="color:var(--dark); margin-top:50px; border-bottom: 2px solid var(--gold); padding-bottom:10px;">
+                <i class="fas fa-history"></i> Vicars Who Served Our Parish
+            </h3>
+            
+            <div class="history-grid">
+                <div class="vicar-history-card">
+                    <img src="vicars/1.jpg" alt="Rev. K.M. Jacob" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. K.M. Jacob</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1953–1958</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/2.jpg" alt="Rev. V.K. Mathew" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. V.K. Mathew</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1958–1960</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/3.jpg" alt="Rev. P.M. Mathew" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. P.M. Mathew</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1960–1961</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/4.jpg" alt="Rev. P.T. George" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. P.T. George</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1961–1962</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/5.jpg" alt="Rev. K.G. Mammen" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. K.G. Mammen</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1962</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/6.jpg" alt="Rev. Koshy Vaidyan" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Koshy Vaidyan</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1962–1968</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/7.jpg" alt="Rev. P.S. Daniel" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. P.S. Daniel</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1968–1969</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/8.jpg" alt="Rev. P.T. Abraham" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. P.T. Abraham</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1969–1972</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/9.jpg" alt="Rev. O.J. Mathai" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. O.J. Mathai</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1972–1975</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/10.jpg" alt="Rev. C.E. Thomas" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. C.E. Thomas</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1975–1979</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/11.jpg" alt="Rev. V.M. Abraham" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. V.M. Abraham</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1979–1981</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/12.jpg" alt="Rev. K.V. Samuel" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. K.V. Samuel</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1981–1983</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/13.jpg" alt="Rev. A.Dharmishta Panicker" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. A. Panicker</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1983–1986</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/14.jpg" alt="Rev. V.T. Kurian" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. V.T. Kurian</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1986–1989</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/15.jpg" alt="Rev. T.I. Mathew" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. T.I. Mathew</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1989–1994</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/16.jpg" alt="Rev. D. Iype" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. D. Iype</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1994–1997</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/17.jpg" alt="Rev. Thomas Philip" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Thomas Philip</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">1997–2002</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/18.jpg" alt="Rev. Varghese Easow" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Varghese Easow</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">2002–2003</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/19.jpg" alt="Rev. K.V. Samuel" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. K.V. Samuel</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">2003–2005</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/20.jpg" alt="Rev. Y. George" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Y. George</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">2005–2008</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/21.jpg" alt="Rev. Sam Mathew" class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Sam Mathew</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">2008–2009</span>
+                </div>
+                <div class="vicar-history-card">
+                    <img src="vicars/22.jpg" alt="Rev. Alexander V." class="history-img">
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--primary);">Rev. Alexander V.</h4>
+                    <span style="font-size: 0.75rem; color: #666; display: block; margin-top: 5px;">2009–2011</span>
+                </div>
+            </div>
+
+            <h3 style="color:var(--dark); margin-top:50px;">Worship Schedule</h3>
+            <div class="grid-container" style="margin-top: 15px; margin-bottom: 50px;">
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-sun" style="color:var(--gold); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <h3>Sunday Service</h3>
+                    <p>9:00 AM</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-book-open" style="color:var(--gold); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <h3>Sunday School</h3>
+                    <p>11:00 AM</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-praying-hands" style="color:var(--gold); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <h3>Friday Prayer</h3>
+                    <p>10:00 AM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>© 2025 Bethel MTC</p></footer>
+</body>
+</html>

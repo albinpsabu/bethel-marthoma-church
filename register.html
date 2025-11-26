@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Bethel MTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <video autoplay muted loop id="bg-video"><source src="BG.mp4" type="video/mp4"></video>
+    <div class="overlay-tint"></div>
+
+    <div class="main-content">
+        <div class="login-card" style="max-width: 450px;"> <h2>Create Account</h2>
+            
+            
+            <form action="register_script.php" method="POST">
+                
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="fullname" class="input-field" placeholder=" " required>
+                    <label class="floating-label">Full Name</label>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" class="input-field" placeholder=" " required>
+                    <label class="floating-label">Email Address</label>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" class="input-field" placeholder=" " required>
+                    <label class="floating-label">Create Password</label>
+                </div>
+
+                <button type="submit" class="login-btn">Register Now</button>
+
+                <p style="margin-top: 20px; font-size: 0.85rem;">
+                    Already a member? <a href="index.html" style="color: var(--primary); font-weight: bold;">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Bethel MTC</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- 1. FULL SCREEN & BACKGROUND --- */
+        html, body {
+            height: auto;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* --- 2. HEADER (Light Theme) --- */
+        header {
+            background: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { color: var(--primary) !important; border-bottom-color: var(--primary) !important; }
+        .nav-links a { color: #333 !important; }
+        .nav-links a:hover { color: var(--primary) !important; }
+        .menu-toggle { color: #333 !important; }
+
+        /* --- 3. MAIN LAYOUT --- */
+        .main-content {
+            position: relative; top: 0;
+            padding-top: 100px; padding-bottom: 0;
+            width: 100%; display: block;
+        }
+
+        /* FULL WIDTH CONTAINER */
+        .glass-box {
+            width: 100% !important; 
+            max-width: 100% !important; 
+            margin: 0 !important;
+            border-radius: 0 !important; border: none; box-shadow: none;
+            background: transparent; /* Let gradient show */
+            padding: 40px 8%; 
+            min-height: 100vh;
+        }
+
+        /* --- 4. CONTACT GRID STYLING --- */
+        .contact-container {
+            display: flex; flex-wrap: wrap; gap: 50px; margin-top: 40px;
+            justify-content: center; /* Centers the form and map on huge screens */
+        }
+
+        /* Form Side */
+        .form-column {
+            flex: 1; min-width: 300px; max-width: 600px;
+            background: white; padding: 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        /* Map Side */
+        .info-column {
+            flex: 1; min-width: 300px; max-width: 600px;
+        }
+
+        .map-frame {
+            width: 100%; height: 350px; border-radius: 12px; 
+            overflow: hidden; border: 4px solid white; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer { position: relative; background: #333; color: white !important; margin-top: auto; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bethel Marthoma Church Plappally</div>
+        <i class="fas fa-bars menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')"></i>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="ministries.html">Ministries</a>
+            <a href="events.html">Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" style="color: var(--primary); font-weight: bold;">Contact</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="glass-box">
+            
+            <h2><i class="fas fa-envelope-open-text"></i> Contact Us</h2>
+            <p style="font-size: 1.1rem; color: #555;">We would love to hear from you. Visit us or send a message.</p>
+            
+            <div class="contact-container">
+                
+                <div class="form-column">
+                    <h3 style="margin-top:0; color:var(--primary); font-family:'Lora',serif;">Send a Message</h3>
+                    <br>
+                    <form action="#" method="POST">
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" class="input-field" placeholder=" " required>
+                            <label class="floating-label">Your Name</label>
+                        </div>
+                        <div class="input-wrapper">
+                            <i class="fas fa-at"></i>
+                            <input type="email" class="input-field" placeholder=" " required>
+                            <label class="floating-label">Email Address</label>
+                        </div>
+                        <div class="input-wrapper">
+                            <textarea class="input-field" rows="5" placeholder=" " style="padding-top:15px;"></textarea>
+                            <label class="floating-label" style="top:15px;">Message</label>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="alert('Message Sent!')">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="info-column">
+                    <div class="map-frame">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.9656769265653!2d76.79306817511318!3d8.97530548982696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b060aec5fe950ad%3A0x278ea644be39ef38!2sBethel%20Marthoma%20Church%20Plappally!5e0!3m2!1sen!2sin!4v1763875830555!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+
+                    <h3 style="color:var(--primary); font-family:'Lora', serif; margin-bottom: 10px;">Address & Contact</h3>
+                    <p style="font-size: 1rem; line-height: 1.6; color: #444;">
+                        <strong>Bethel Marthoma Church</strong><br>
+                        Plappally P.O., Pathanamthitta Dist.<br>
+                        Kerala, India - 689611
+                    </p>
+                    
+                    <div style="margin-top: 20px; font-size: 1rem;">
+                        <p><i class="fas fa-phone-alt" style="color:var(--primary); width:25px;"></i> +91 98765 43210</p>
+                        <p><i class="fas fa-envelope" style="color:var(--primary); width:25px;"></i> vicar@bethelmtc.com</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer><p>© 2025 Bethel MTC</p></footer>
+
+</body>
+</html>

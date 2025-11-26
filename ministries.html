@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ministries - Bethel MTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- FULL SCREEN LAYOUT STYLES --- */
+        
+        html, body {
+            height: auto; overflow-x: hidden; overflow-y: auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header (Light Theme) */
+        header {
+            background: white !important; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { color: var(--primary) !important; border-bottom-color: var(--primary) !important; }
+        .nav-links a { color: #333 !important; }
+        .nav-links a:hover { color: var(--primary) !important; }
+        .menu-toggle { color: #333 !important; }
+
+        /* Main Content Area */
+        .main-content {
+            position: relative; top: 0;
+            padding-top: 100px; padding-bottom: 0;
+            width: 100%; display: block;
+        }
+
+        /* THE FULL SCREEN BOX */
+        .glass-box {
+            width: 100% !important; max-width: 100% !important; margin: 0 !important;
+            border-radius: 0 !important; border: none; box-shadow: none;
+            background: transparent;
+            padding: 40px 8%; min-height: 100vh;
+        }
+
+        /* Ministries Grid - Responsive Full Width */
+        .grid-container {
+            display: grid; 
+            /* Make cards bigger (300px min) so they fill the wide screen nicely */
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-top: 40px;
+        }
+
+        /* Enhanced Card Styling */
+        .card {
+            background: white; padding: 30px; border-radius: 12px;
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex; flex-direction: column; justify-content: space-between;
+            height: 100%; /* Ensure all cards are same height */
+        }
+        
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        
+        .card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--primary); }
+        .card p { font-size: 1rem; color: #555; line-height: 1.6; flex-grow: 1; }
+        
+        .meeting-time {
+            display: inline-block; margin-top: 20px; 
+            background: #f0f0f0; color: #333; padding: 8px 15px; 
+            border-radius: 20px; font-weight: 600; font-size: 0.85rem;
+            border: 1px solid #ddd;
+        }
+
+        /* Footer */
+        footer { position: relative; background: #333; color: white !important; margin-top: auto; width: 100%; }
+        
+        @media (max-width: 600px) { .glass-box { padding: 20px 5%; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bethel Marthoma Church Plappally</div>
+        <i class="fas fa-bars menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')"></i>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="ministries.html" style="color: var(--primary); font-weight: bold;">Ministries</a>
+            <a href="events.html">Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="glass-box">
+            
+            <h2><i class="fas fa-users"></i> Our Ministries</h2>
+            <p style="max-width: 800px; font-size: 1.1rem; line-height: 1.6;">
+                Our church is active with various spiritual organizations catering to the needs of all age groups, fostering fellowship and growth in Christ.
+            </p>
+            
+            <div class="grid-container">
+                
+                <div class="card">
+                    <div>
+                        <h3><i class="fas fa-child" style="margin-right:10px; color:var(--gold);"></i> Sunday School</h3>
+                        <p>Nurturing the faith of our children through biblical teachings, songs, and creative activities.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Sundays at 11:00 AM</span>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3><i class="fas fa-fire" style="margin-right:10px; color:var(--gold);"></i> Youth League</h3>
+                        <p>Empowering the youth to lead in worship and serve the community with Christ-centered values.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Sundays after Service</span>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3><i class="fas fa-female" style="margin-right:10px; color:var(--gold);"></i> Sevika Sanghom</h3>
+                        <p>The women's fellowship dedicated to prayer, charity, and supporting the needy in our parish.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Fridays at 10:00 AM</span>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3><i class="fas fa-music" style="margin-right:10px; color:var(--gold);"></i> Parish Choir</h3>
+                        <p>Leading the congregation in worship with traditional and contemporary hymns and chants.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Saturdays at 5:00 PM</span>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3><i class="fas fa-bible" style="margin-right:10px; color:var(--gold);"></i> Edavaka Mission</h3>
+                        <p>Focusing on evangelism, gospel work, and outreach programs in the local community.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Saturdays at 7:00 PM</span>
+                </div>
+
+                 <div class="card">
+                    <div>
+                        <h3><i class="fas fa-hands-helping" style="margin-right:10px; color:var(--gold);"></i> Senior Fellowship</h3>
+                        <p>A gathering for our elders to share experiences, pray together, and support one another.</p>
+                    </div>
+                    <span class="meeting-time">🕒 Monthly Gathering</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer><p>© 2025 Bethel Marthoma Church. All rights reserved.</p></footer>
+
+</body>
+</html>
