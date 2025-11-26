@@ -1,262 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Bethel Marthoma Church</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <head>
+    <meta charset="utf-8">
+    <!-- Always force latest IE rendering engine or request Chrome Frame -->
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <style>
-        /* --- PROFESSIONAL CSS --- */
+    <!-- Use title if it's in the page YAML frontmatter -->
+    <title>Welcome to XAMPP</title>
 
-        :root {
-            --primary: #720e1e; /* Rich Maroon */
-            --gold: #d4af37;    /* Metallic Gold */
-            --dark: #1a1a1a;
-            --glass: rgba(255, 255, 255, 0.95); /* Solid/Glass hybrid */
-        }
+    <meta name="description" content="XAMPP is an easy to install Apache distribution containing MariaDB, PHP and Perl." />
+    <meta name="keywords" content="xampp, apache, php, perl, mariadb, open source distribution" />
 
-        * { box-sizing: border-box; transition: all 0.3s ease; }
-        
-        html, body {
-            margin: 0; padding: 0; width: 100%; height: 100vh;
-            overflow: hidden; 
-            font-family: 'Montserrat', sans-serif;
-            
-            /* BACKGROUND IMAGE */
-            background-image: url('church.jpg'); 
-            background-size: cover; 
-            background-position: center 60%; 
-            background-attachment: fixed; 
-            background-repeat: no-repeat;
-        }
+    <link href="/dashboard/stylesheets/normalize.css" rel="stylesheet" type="text/css" /><link href="/dashboard/stylesheets/all.css" rel="stylesheet" type="text/css" />
+    <link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/3.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
 
-        /* Dark Overlay */
-        .overlay-tint {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            /* Gradient is lighter on the left (where the box is) */
-            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.6) 100%);
-            z-index: -1; 
-        }
+    <script src="/dashboard/javascripts/modernizr.js" type="text/javascript"></script>
 
-        /* HEADER (Sits on top of the sidebar) */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 50px;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 500; /* Higher than Login Card */
-            background: white; 
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
 
-        .logo { 
-            color: var(--primary); font-size: 1.2rem; font-weight: 700; 
-            text-transform: uppercase; letter-spacing: 2px;
-            border-bottom: 2px solid var(--gold); padding-bottom: 5px;
-        }
+    <link href="/dashboard/images/favicon.png" rel="icon" type="image/png" />
 
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { 
-            color: #333; text-decoration: none; 
-            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
-        }
-        .nav-links a:hover { color: var(--primary); transform: translateY(-2px); }
 
-        .menu-toggle { display: none; color: #333; font-size: 1.5rem; cursor: pointer; }
+  </head>
 
-        /* MAIN CONTENT */
-        .main-content {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; 
-            z-index: 10;
-        }
+  <body class="index">
+    <div id="fb-root"></div>
+    <script>(function(d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=277385395761685";
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));</script>
+    <header class="header contain-to-grid">
+      <nav class="top-bar" data-topbar>
+        <ul class="title-area">
+          <li class="name">
+            <h1><a href="/dashboard/index.html">Apache Friends</a></h1>
+          </li>
+          <li class="toggle-topbar menu-icon">
+            <a href="#">
+              <span>Menu</span>
+            </a>
+          </li>
+        </ul>
 
-        /* --- SIDEBAR LOGIN PANEL (LEFT SIDE) --- */
-        .login-card {
-            position: absolute;
-            top: 0; 
-            left: 0; /* DOCKED TO THE LEFT */
-            width: 400px; /* Fixed Sidebar Width */
-            height: 100%; /* Full Height */
-            
-            background: white; 
-            border-right: 1px solid rgba(0,0,0,0.1); /* Border on the right side */
-            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.2); /* Shadow pointing right */
-            
-            display: flex;
-            flex-direction: column;
-            justify-content: center; /* Vertically Center the Form */
-            
-            /* Add top padding so the form doesn't hit the header logo */
-            padding: 120px 50px 50px 50px; 
-            
-            text-align: center;
-            pointer-events: auto; 
-            z-index: 400; /* BEHIND the Header (500) */
-        }
-
-        .login-card h2 {
-            font-family: 'Lora', serif; color: var(--primary);
-            font-size: 2rem; margin-bottom: 5px; margin-top: 0;
-        }
-        
-        .subtitle { font-size: 0.85rem; color: #666; margin-bottom: 40px; display: block; }
-
-        /* INPUTS */
-        .input-wrapper { position: relative; margin-bottom: 25px; text-align: left; }
-
-        .input-wrapper i {
-            position: absolute; top: 18px; left: 15px; color: #999; font-size: 1.1rem; z-index: 2;
-        }
-
-        .input-field {
-            width: 100%; padding: 15px 15px 15px 45px;
-            border: 2px solid #e1e1e1; border-radius: 0; /* Square inputs for sidebar look */
-            background: #f9f9f9; font-size: 1rem; color: #333;
-            outline: none; font-family: 'Montserrat', sans-serif;
-        }
-
-        .floating-label {
-            position: absolute; left: 45px; top: 18px;
-            color: #777; font-size: 0.9rem; pointer-events: none;
-            transition: 0.2s ease all; background: transparent; padding: 0 5px;
-        }
-
-        .input-field:focus ~ .floating-label,
-        .input-field:not(:placeholder-shown) ~ .floating-label {
-            top: -10px; left: 15px; font-size: 0.75rem; color: var(--primary); font-weight: 700; background: white;
-        }
-
-        .input-field:focus { border-color: var(--primary); background: white; box-shadow: 0 4px 10px rgba(114, 14, 30, 0.1); }
-        
-        /* BUTTON */
-        .login-btn {
-            width: 100%; padding: 16px;
-            background: linear-gradient(135deg, var(--primary), #500000);
-            color: white; border: none; border-radius: 0; /* Square button */
-            font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-            cursor: pointer; position: relative;
-        }
-        .login-btn:hover { background: #500000; }
-
-        .loader {
-            display: none; width: 20px; height: 20px;
-            border: 3px solid rgba(255,255,255,0.3); border-radius: 50%;
-            border-top-color: white; animation: spin 1s ease-in-out infinite; margin: 0 auto;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* FOOTER INSIDE SIDEBAR */
-        .sidebar-footer { 
-            margin-top: auto; font-size: 0.7rem; color: #999; 
-        }
-
-        /* MOBILE RESPONSIVE */
-        @media (max-width: 768px) {
-            header { padding: 20px; }
-            .menu-toggle { display: block; }
-            .nav-links {
-                position: fixed; top: 0; right: -100%; width: 250px; height: 100%;
-                background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-                flex-direction: column; padding-top: 80px; align-items: center; transition: 0.4s;
-            }
-            .nav-links.active { right: 0; }
-            
-            /* On mobile, sidebar becomes full width or bottom sheet */
-            .login-card { 
-                width: 100%; height: auto; bottom: 0; top: auto; 
-                border-right: none; border-top: 1px solid #ddd;
-                padding: 40px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="overlay-tint"></div>
-
-    <header>
-        <div class="logo">Bethel Marthoma Church Plappally</div>
-        
-        <i class="fas fa-bars menu-toggle" onclick="toggleMenu()"></i>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html" style="color: var(--primary); font-weight: bold;">Home</a>
-            <a href="about.html">About</a>
-            <a href="ministries.html">Ministries</a>
-            <a href="events.html">Events</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <section class="top-bar-section">
+          <!-- Left Nav Section -->
+          <ul class="left">
+              <li class="item "><a href="/dashboard/faq.html">FAQs</a></li>
+              <li class="item "><a href="/dashboard/howto.html">HOW-TO Guides</a></li>
+              <li class="item "><a target="_blank" href="/dashboard/phpinfo.php">PHPInfo</a></li>
+              <li class="item "><a href="/phpmyadmin/">phpMyAdmin</a></li>
+          </ul>
+        </section>
+      </nav>
     </header>
 
-    <div class="main-content">
-        <div class="login-card">
-            
-            <div style="flex: 1;"></div>
+    <div class="wrapper">
+      <div class="hero">
+  <div class="row">
+    <div class="large-12 columns">
+      <h1><img src="/dashboard/images/xampp-logo.svg" />XAMPP <span>Apache + MariaDB + PHP + Perl</span></h1>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="large-12 columns">
+    <h2>Welcome to XAMPP for Windows 8.2.12</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="large-12 columns">
+    <p>
+      You have successfully installed XAMPP on this system! Now you can start using Apache, MariaDB, PHP and other components.
+      You can find more info in the <a href="/dashboard/faq.html">FAQs</a> section or check the <a href="/dashboard/howto.html">HOW-TO Guides</a> for getting started with PHP applications.
+    </p>
+    <p>
+      XAMPP is meant only for development purposes. It has certain configuration settings that make it easy to develop locally but that are insecure if you want to have your installation accessible to others.
+    </p>
+    <p>
+      Start the XAMPP Control Panel to check the server status.
+    </p>
+  </div>
+</div>
+<div class="row">
+  <div class="large-12 columns">
+    <h3>Community</h3>
+  </div>
+</div>
+<div class="row">
+  <div class="large-12 columns">
+    <p>
+      XAMPP has been around for more than 10 years &ndash; there is a huge community behind it. You can get involved by joining our <a href="https://community.apachefriends.org">Forums</a>, liking us on <a href="https://www.facebook.com/we.are.xampp">Facebook</a>, or following our exploits on <a href="https://twitter.com/apachefriends">Twitter</a>.
+    </p>
+  </div>
+</div>
 
-            <h2>Member Login</h2>
-            <span class="subtitle">Sign in to access portal</span>
-            
-            <form action="login.php" method="POST" onsubmit="startLoading()">
-                
-                <div class="input-wrapper">
-                    <i class="fas fa-envelope"></i> 
-                    <input type="email" name="email" class="input-field" placeholder=" " required>
-                    <label class="floating-label">Email Address</label>
-                </div>
 
-                <div class="input-wrapper">
-                    <i class="fas fa-lock"></i> 
-                    <input type="password" name="password" class="input-field" placeholder=" " required>
-                    <label class="floating-label">Password</label>
-                </div>
-
-                <button type="submit" class="login-btn" id="btnText">
-                    <span>Sign In</span>
-                    <div class="loader" id="btnLoader"></div>
-                </button>
-
-                <p style="margin-top: 20px; font-size: 0.8rem;">
-                    <a href="#" style="color: #666; text-decoration: none;">Forgot Password?</a>
-                    <br><br>
-                    New? <a href="register.html" style="color: var(--primary); font-weight: bold;">Create Account</a>
-                </p>
-            </form>
-
-            <div style="flex: 1;"></div>
-
-            <div class="sidebar-footer">
-                &copy; 2025 Bethel Marthoma Church.
-            </div>
-        </div>
     </div>
 
-    <script>
-        function toggleMenu() {
-            const nav = document.getElementById('navLinks');
-            nav.classList.toggle('active');
-        }
+    <footer class="footer row">
+      <div class="columns">
+        <div class="footer_lists-container row collapse">
+          <div class="footer_social columns large-2">
+            <ul class="social">
+  <li class="twitter"><a href="https://twitter.com/apachefriends">Follow us on Twitter</a></li>
+  <li class="facebook"><a href="https://www.facebook.com/we.are.xampp">Like us on Facebook</a></li>
+</ul>
 
-        function startLoading() {
-            const btnText = document.querySelector('#btnText span');
-            const loader = document.getElementById('btnLoader');
-            btnText.style.display = 'none';
-            loader.style.display = 'block';
-            return true;
-        }
+            <p class="footer_copyright">Copyright (c) 2022, Apache Friends</p>
+          </div>
+          <ul class="footer_links columns large-9">
+            <li><a href="https://www.apachefriends.org/blog.html">Blog</a></li>
+            <li><a href="/privacy_policy.html">Privacy Policy</a></li>
+            <li>
+<a target="_blank" href="http://www.fastly.com/">                CDN provided by
+                <img width="48" data-2x="/dashboard/images/fastly-logo@2x.png" src="/dashboard/images/fastly-logo.png" />
+</a>            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
 
-        const inputs = document.querySelectorAll('.input-field');
-        inputs.forEach(input => {
-            input.addEventListener('focus', () => {
-                input.previousElementSibling.style.color = '#720e1e';
-            });
-            input.addEventListener('blur', () => {
-                input.previousElementSibling.style.color = '#999';
-            });
-        });
-    </script>
-
-</body>
+    <!-- JS Libraries -->
+    <script src="//code.jquery.com/jquery-1.10.2.min.js"></script>
+    <script src="/dashboard/javascripts/all.js" type="text/javascript"></script>
+  </body>
 </html>
